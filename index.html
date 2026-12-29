@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clicking this wasn't an accident. // Marketing Intern Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =====================================================================
+       BASE THEME: LATE-90s / Y2K "SHADY WEBSITE" AESTHETIC
+       ===================================================================== */
+    :root {
+      --bg-main: #070712;
+      --neon-lime: #00ff00;
+      --neon-yellow: #ffff00;
+      --neon-magenta: #ff00ff;
+      --neon-cyan: #00ffff;
+      --danger-red: #ff1e1e;
+      --win-gray: #c0c0c0;
+      --win-blue: #000080;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f2ecff;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 0, 255, 0.25) 0px,
+          rgba(255, 0, 255, 0.25) 2px,
+          transparent 2px,
+          transparent 24px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 195, 255, 0.28) 0px,
+          rgba(0, 195, 255, 0.28) 2px,
+          transparent 2px,
+          transparent 24px
+        ),
+        radial-gradient(circle at center, rgba(0, 200, 0, 0.45) 0 2px, transparent 3px),
+        radial-gradient(circle at center, rgba(255, 190, 0, 0.45) 0 3px, transparent 4px);
+      background-size: 34px 34px, 34px 34px, 34px 34px, 68px 68px;
+      background-position: 0 0, 0 0, 17px 17px, 0 0;
+      color: #f4f4f4;
+      font-family: "Courier New", Courier, monospace;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Classic mixed 90s fonts */
+    .font-impact { font-family: Impact, "Arial Black", sans-serif; letter-spacing: 0.03em; }
+    .font-comic { font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive, sans-serif; }
+    .font-courier { font-family: "Courier New", Courier, monospace; }
+    .font-times { font-family: "Times New Roman", Times, serif; }
+
+    /* Hazard stripe divider */
+    .hazard-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffff00,
+        #ffff00 16px,
+        #000000 16px,
+        #000000 32px
+      );
+      border-top: 2px solid #000;
+      border-bottom: 2px solid #000;
+    }
+
+    /* Beveled late-90s boxes */
+    .box-sketchy {
+      background: #0f0f20;
+      border: 4px ridge #00ffff;
+      box-shadow: 6px 6px 0 #ff00ff;
+    }
+
+    .box-yellow {
+      background: #1b1b00;
+      border: 4px outset #ffff00;
+      box-shadow: 5px 5px 0 #ff0000;
+    }
+
+    .box-win95 {
+      background: #c0c0c0;
+      color: #000;
+      border-top: 3px solid #fff;
+      border-left: 3px solid #fff;
+      border-right: 3px solid #000;
+      border-bottom: 3px solid #000;
+      box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf, 6px 6px 0 rgba(0, 0, 0, 0.78);
+      font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    }
+
+    .win95-titlebar {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: #fff;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .win95-btn {
+      background: #c0c0c0;
+      color: #000;
+      border-top: 2px solid #fff;
+      border-left: 2px solid #fff;
+      border-right: 2px solid #000;
+      border-bottom: 2px solid #000;
+      box-shadow: inset -1px -1px 0 #808080;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.05s;
+    }
+    .win95-btn:active {
+      border-top: 2px solid #000;
+      border-left: 2px solid #000;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: translate(1px, 1px);
+    }
+
+    /* Glowing neon CTA */
+    .btn-neon {
+      background: linear-gradient(180deg, #6bff6b 0%, #00cc00 55%, #007700 100%);
+      color: #000;
+      border: 4px outset #baffba;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 16px rgba(0, 255, 0, 0.75), 4px 4px 0 #003300;
+      animation: pulse-green 1.3s infinite alternate;
+      cursor: pointer;
+    }
+    .btn-neon:hover { filter: brightness(1.08); transform: scale(1.02); }
+    .btn-neon:active { border-style: inset; transform: scale(0.99); }
+
+    @keyframes pulse-green {
+      from { box-shadow: 0 0 10px rgba(0, 255, 0, 0.55), 4px 4px 0 #003300; }
+      to { box-shadow: 0 0 24px rgba(0, 255, 0, 1), 4px 4px 0 #003300; }
+    }
+
+    /* Blink & Marquee */
+    @keyframes hard-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    .blink { animation: hard-blink 0.9s infinite; }
+
+    .marquee-wrap { overflow: hidden; white-space: nowrap; width: 100%; }
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 22s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-text { animation-play-state: paused; }
+    @keyframes scroll-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Retro guestbook table */
+    .gb-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 3px ridge #00ff00;
+      background: #000;
+      color: #00ff00;
+      font-size: 12px;
+    }
+    .gb-table th, .gb-table td {
+      border: 1px solid #007700;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .gb-table th {
+      background: #003300;
+      color: #ffff00;
+    }
+
+    /* Fixed panic button */
+    #panic-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      background: #ff0000;
+      color: #ffff00;
+      border: 3px outset #ffaaaa;
+      box-shadow: 4px 4px 0 #000;
+      font-family: Impact, "Arial Black", sans-serif;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    #panic-btn:hover { filter: brightness(1.1); transform: scale(1.03); }
+
+    /* =====================================================================
+       PANIC MODE: CRISP MINIMALIST BLACK & WHITE CORPORATE PORTFOLIO
+    /* PANIC MODE: CRISP MINIMALIST BLACK & WHITE CORPORATE PORTFOLIO */
+    body.pro-mode {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0a0a0a !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+    }
+    body.pro-mode .shady-only { display: none !important; }
+    body.pro-mode .font-impact,
+    body.pro-mode .font-comic,
+    body.pro-mode .font-courier,
+    body.pro-mode .font-times {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+      letter-spacing: -0.02em;
+    }
+    body.pro-mode .box-sketchy,
+    body.pro-mode .box-yellow,
+    body.pro-mode .box-win95 {
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+      border: 1px solid #d4d4d4 !important;
+      border-radius: 6px !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    }
+    body.pro-mode .win95-titlebar {
+      background: #f5f5f5 !important;
+      color: #0a0a0a !important;
+      border-bottom: 1px solid #e5e5e5 !important;
+      border-radius: 6px 6px 0 0 !important;
+    }
+    body.pro-mode .btn-neon {
+      background: #0a0a0a !important;
+      color: #ffffff !important;
+      border: 1px solid #0a0a0a !important;
+      border-radius: 6px !important;
+      text-shadow: none !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    body.pro-mode .win95-btn {
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+      border: 1px solid #a3a3a3 !important;
+      border-radius: 6px !important;
+      box-shadow: none !important;
+    }
+    body.pro-mode .win95-btn:hover { background: #f5f5f5 !important; }
+    body.pro-mode .gb-table {
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+      border: 1px solid #d4d4d4 !important;
+    }
+    body.pro-mode .gb-table th {
+      background: #f5f5f5 !important;
+      color: #0a0a0a !important;
+      border-color: #d4d4d4 !important;
+    }
+    body.pro-mode .gb-table td { border-color: #e5e5e5 !important; }
+    body.pro-mode .pro-dark { color: #0a0a0a !important; }
+    body.pro-mode .pro-muted { color: #525252 !important; }
+    body.pro-mode .pro-bg-soft { background: #fafafa !important; border-color: #e5e5e5 !important; }
+    body.pro-mode .nameplate-badge {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #e5e5e5 !important;
+      box-shadow: none !important;
+      padding: 0 0 0.75rem 0 !important;
+      border-radius: 0 !important;
+    }
+    body.pro-mode .photo-frame {
+      background: #fafafa !important;
+      border: 1px solid #d4d4d4 !important;
+      box-shadow: none !important;
+      border-radius: 8px !important;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+
+    /* Retro Navigation Bar Tabs */
+    .nav-bar-wrap {
+      background: #0b0b1a;
+      border: 3px ridge #00ffff;
+      box-shadow: 4px 4px 0 #ff00ff;
+    }
+    .nav-tab {
+      background: #c0c0c0;
+      color: #000;
+      border-top: 2px solid #fff;
+      border-left: 2px solid #fff;
+      border-right: 2px solid #000;
+      border-bottom: 2px solid #000;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.05s;
+    }
+    .nav-tab:hover { filter: brightness(1.06); }
+    .nav-tab.active {
+      background: #000080;
+      color: #ffff00;
+      border-top: 2px solid #000;
+      border-left: 2px solid #000;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      box-shadow: inset 1px 1px 0 #000, 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    /* Category Filter Pills on Content Page */
+    .filter-btn {
+      background: #c0c0c0;
+      color: #000;
+      border-top: 2px solid #fff;
+      border-left: 2px solid #fff;
+      border-right: 2px solid #000;
+      border-bottom: 2px solid #000;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #00ff00;
+      color: #000;
+      border-top: 2px solid #000;
+      border-left: 2px solid #000;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+
+    body.pro-mode .nav-bar-wrap {
+      background: #ffffff !important;
+      border: 1px solid #d4d4d4 !important;
+      border-radius: 8px !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.pro-mode .nav-tab {
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+      border: 1px solid #d4d4d4 !important;
+      border-radius: 6px !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+      box-shadow: none !important;
+    }
+    body.pro-mode .nav-tab.active {
+      background: #0a0a0a !important;
+      color: #ffffff !important;
+      border-color: #0a0a0a !important;
+      box-shadow: none !important;
+    }
+    body.pro-mode .filter-btn {
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+      border: 1px solid #d4d4d4 !important;
+      border-radius: 6px !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+      box-shadow: none !important;
+    }
+    body.pro-mode .filter-btn.active {
+      background: #0a0a0a !important;
+      color: #ffffff !important;
+      border-color: #0a0a0a !important;
+      box-shadow: none !important;
+    }
+    body.pro-mode .content-media-box {
+      background: #f5f5f5 !important;
+      border-color: #e5e5e5 !important;
+    }
+
+    body.pro-mode #panic-btn {
+      background: #0a0a0a !important;
+      color: #ffffff !important;
+      border: 1px solid #0a0a0a !important;
+      border-radius: 999px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+      letter-spacing: 0.02em;
+    }
+
+    /* Clean Print Stylesheet for Safe Resume */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .no-print { display: none !important; }
+      #main-wrapper { display: none !important; }
+      #resume-modal {
+        position: static !important;
+        display: block !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+      #resume-modal-box {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+      }
+      #resume-printable { padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED CORNER PANIC BUTTON -->
+  <button
+    id="panic-btn"
+    onclick="toggleProMode()"
+    class="px-4 py-2.5 text-xs sm:text-sm no-print"
+    aria-label="Toggle professional mode"
+  >
+    PANIC: MAKE IT PROFESSIONAL
+  </button>
+
+  <!-- MAIN WRAPPER -->
+  <div id="main-wrapper" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 pb-24 space-y-6">
+
+    <!-- 1. TOP FLASHING ALERT BAR -->
+    <div class="shady-only bg-[#ff0000] border-2 border-[#ffff00] px-3 py-1.5 text-center shadow-md">
+      <span class="font-impact text-xs sm:text-sm text-[#ffff00] tracking-wider blink">
+        ⚠ ATTENTION RECRUITERS: HIGH-SIGNAL MARKETING INTERN CANDIDATE DETECTED &bull; READY FOR 2026 ⚠
+      </span>
+    </div>
+
+    <!-- SCROLLING MARQUEE TICKER -->
+    <div class="shady-only bg-black border-2 border-[#00ffff] py-1.5 text-[#00ff00] font-courier text-xs sm:text-sm font-bold">
+      <div class="marquee-wrap">
+        <div class="marquee-text">
+          *** CLICKING THIS WASN'T AN ACCIDENT. *** AVAILABLE FOR MARKETING INTERNSHIPS *** [YOUR CITY] / REMOTE *** HOOKS &bull; COPY &bull; STRATEGY &bull; EXECUTION ***
+          *** CLICKING THIS WASN'T AN ACCIDENT. *** AVAILABLE FOR MARKETING INTERNSHIPS *** [YOUR CITY] / REMOTE ***
+        </div>
+      </div>
+    </div>
+
+    <!-- HAZARD STRIPE UNDER CONSTRUCTION STRIP -->
+    <div class="shady-only hazard-stripe py-1.5 px-3 flex flex-wrap items-center justify-center gap-2 text-center">
+      <span class="bg-black text-[#ffff00] font-impact text-[11px] sm:text-xs px-2 py-0.5 border border-[#ffff00]">
+        🚧 UNDER CONSTRUCTION: THE REST OF YOUR CAMPAIGN FUNNEL
+      </span>
+    </div>
+
+    <!-- PERSISTENT RETRO NAVIGATION BAR -->
+    <nav class="nav-bar-wrap p-2 sm:p-2.5 flex flex-wrap items-center justify-between gap-2 no-print" aria-label="Primary navigation">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#home" id="nav-home" class="nav-tab active px-3 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5">
+          <span>🏠</span><span>INDEX.HTML (Home)</span>
+        </a>
+        <a href="#content" id="nav-content" class="nav-tab px-3 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5">
+          <span>🎬</span><span>CONTENT.HTML (Digital Content)</span>
+        </a>
+        <button onclick="openResumeModal()" class="nav-tab px-3 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5">
+          <span>📄</span><span>RESUME.TXT</span>
+        </button>
+        <button onclick="openScriptModal()" class="nav-tab px-3 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5">
+          <span>🎞️</span><span>SHOWRUNNERS.TXT</span>
+        </button>
+      </div>
+      <div id="nav-status" class="text-[11px] font-courier font-bold text-[#00ff00] pro-muted px-2">
+        DIR: /INDEX.HTML
+      </div>
+    </nav>
+
+    <!-- =================================================================
+         PAGE 1: HOME (#page-home)
+         ================================================================= -->
+    <main id="page-home" class="space-y-6">
+
+      <!-- HERO SECTION -->
+      <section class="box-sketchy p-5 sm:p-8 space-y-6">
+        <!-- Prominent Nameplate -->
+        <div class="nameplate-badge inline-block bg-black border-2 border-[#00ff00] px-4 py-2 shadow-[4px_4px_0_#ff00ff]">
+          <div class="font-impact text-2xl sm:text-3xl text-[#ffff00] pro-dark tracking-wide cfg-name">[YOUR NAME]</div>
+          <div class="font-courier text-xs text-[#00ffff] pro-muted font-bold">Marketing Intern Candidate</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+          <!-- Copy -->
+          <div class="flex-1 space-y-4 text-center md:text-left">
+            <h1 class="font-impact text-4xl sm:text-5xl text-[#00ff00] pro-dark leading-tight drop-shadow-[2px_2px_0_#ff00ff]">
+              Clicking this wasn't an accident.
+            </h1>
+            <p class="font-comic text-sm sm:text-base text-white pro-muted leading-relaxed">
+              The internet used to be loud. Good marketing still is. If this got you to stop scrolling and read this far, the hook worked.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
+              <a href="#spec-ideas" class="btn-neon px-5 py-3 font-impact text-sm sm:text-base inline-flex items-center gap-2">
+                <span>📦</span><span>OPEN SPEC_IDEAS.ZIP</span>
+              </a>
+              <button onclick="openResumeModal()" class="win95-btn px-4 py-3 text-xs sm:text-sm">
+                📄 Safe Resume Mode
+              </button>
+              <a href="#content" class="win95-btn px-4 py-3 text-xs sm:text-sm">
+                🎬 Digital Content
+              </a>
+              <button onclick="openPopupAd()" class="win95-btn px-3 py-3 text-xs shady-only">
+                🎁 Pop-Up Ad
+              </button>
+            </div>
+          </div>
+
+          <!-- Headshot Frame -->
+          <div class="w-48 sm:w-56 shrink-0">
+            <div class="photo-frame box-win95 p-2">
+              <div class="win95-titlebar text-[10px] px-1.5 py-0.5 mb-1.5 shady-only">
+                <span>HEADSHOT.GIF</span>
+                <span>×</span>
+              </div>
+              <div class="aspect-square w-full bg-black border border-gray-500 overflow-hidden">
+                <img
+                  src="PicMix_20261227_211637.gif"
+                  alt="[YOUR NAME] headshot"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="text-[10px] font-courier text-center text-black pt-1.5 truncate shady-only">
+                PicMix_20261227_211637.gif
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPEC_IDEAS.ZIP -->
+      <section id="spec-ideas" class="box-sketchy p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#00ffff] pb-3 pro-bg-soft">
+          <div>
+            <h2 class="font-impact text-2xl sm:text-3xl text-[#ffff00] pro-dark">
+              📦 SPEC_IDEAS.ZIP
+            </h2>
+            <p class="text-xs text-[#00ffff] pro-muted font-courier">
+              Click any file to open the full campaign brief.
+            </p>
+          </div>
+          <span class="bg-[#ff00ff] text-black font-impact text-xs px-2 py-1 shady-only">
+            4 CONCEPTS
+          </span>
+        </div>
+        <div id="spec-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- GUESTBOOK -->
+      <section class="box-sketchy p-5 sm:p-6 space-y-4">
+        <div class="border-b-2 border-[#00ff00] pb-2">
+          <h2 class="font-impact text-2xl text-[#00ff00] pro-dark">✍️ SIGN_THE_GUESTBOOK.CGI</h2>
+          <p class="text-xs text-gray-300 pro-muted">Leave feedback, roast the 90s aesthetic, or drop an interview invite.</p>
+        </div>
+
+        <form id="guestbook-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            id="gb-name"
+            type="text"
+            placeholder="Your Name / Role"
+            class="px-3 py-2 text-xs bg-white text-black border-2 border-gray-500 font-courier"
+          />
+          <input
+            id="gb-message"
+            type="text"
+            placeholder="Your message..."
+            class="px-3 py-2 text-xs bg-white text-black border-2 border-gray-500 font-courier sm:col-span-2"
+          />
+          <button type="submit" class="win95-btn px-4 py-2 text-xs sm:col-span-3 sm:w-fit">
+            Post Entry
+          </button>
+        </form>
+
+        <div class="overflow-x-auto">
+          <table class="gb-table">
+            <thead>
+              <tr>
+                <th>Visitor</th>
+                <th>Message</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="guestbook-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================
+         PAGE 2: DIGITAL CONTENT CREATION (#page-content)
+         ================================================================= -->
+    <main id="page-content" class="hidden space-y-6">
+      <section class="box-sketchy p-5 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <a href="#home" class="win95-btn px-3 py-1 text-xs inline-block mb-3">&larr; BACK TO HOME</a>
+            <h1 class="font-impact text-3xl sm:text-4xl text-[#00ffff] pro-dark">
+              DIGITAL_CONTENT.HTML
+            </h1>
+            <p class="font-comic text-sm text-gray-200 pro-muted mt-1">
+              Built to stop the thumb. Made for feeds that never slow down.
+            </p>
+          </div>
+          <span id="content-count" class="text-xs font-courier text-[#00ff00] pro-muted">
+            Showing 4 of 4 files
+          </span>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="content-filters" class="flex flex-wrap gap-2 pt-2">
+          <button onclick="filterContent('ALL')" data-filter="ALL" class="filter-btn active px-3 py-1.5 text-xs">ALL</button>
+          <button onclick="filterContent('TASTE TEST')" data-filter="TASTE TEST" class="filter-btn px-3 py-1.5 text-xs">TASTE TEST</button>
+          <button onclick="filterContent('FOOD REVIEW')" data-filter="FOOD REVIEW" class="filter-btn px-3 py-1.5 text-xs">FOOD REVIEW</button>
+          <button onclick="filterContent('COLLECTION')" data-filter="COLLECTION" class="filter-btn px-3 py-1.5 text-xs">COLLECTION</button>
+          <button onclick="filterContent('CHANNEL UPDATE')" data-filter="CHANNEL UPDATE" class="filter-btn px-3 py-1.5 text-xs">CHANNEL UPDATE</button>
+        </div>
+      </section>
+
+      <!-- Content Cards Grid -->
+      <section id="content-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="box-win95 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="font-courier">
+        &copy; 2026 <span class="cfg-name font-bold">[YOUR NAME]</span> &bull;
+        <span class="cfg-city">[YOUR CITY]</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span>Hits:</span>
+        <span id="hit-counter" class="bg-black text-[#00ff00] border border-[#00ff00] px-2 py-0.5 font-courier tracking-widest pro-bg-soft pro-dark">
+          001337
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DISMISSIBLE FAKE WIN95 SYSTEM ALERT (bottom-left) -->
+  <div id="system-alert" class="fixed bottom-4 left-4 z-50 w-[90vw] max-w-xs box-win95 shady-only no-print">
+    <div class="win95-titlebar">
+      <span>⚠ System Alert</span>
+      <button onclick="dismissSystemAlert()" class="win95-btn text-[11px] px-1.5 leading-none">✕</button>
+    </div>
+    <div class="p-3 text-xs space-y-2.5">
+      <p class="font-bold text-black">ATTENTION: You have successfully stopped scrolling.</p>
+      <p class="text-gray-800">That's the whole point of a good hook. Ready to see the safe resume?</p>
+      <div class="flex gap-2">
+        <button onclick="openResumeModal(); dismissSystemAlert();" class="win95-btn px-3 py-1 text-[11px]">Open Resume</button>
+        <button onclick="dismissSystemAlert()" class="win95-btn px-3 py-1 text-[11px]">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAKE RETRO POP-UP AD MODAL -->
+  <div id="popup-ad-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 no-print">
+    <div class="box-yellow w-full max-w-md p-1">
+      <div class="bg-[#000080] text-white px-3 py-1.5 flex items-center justify-between text-xs font-bold">
+        <span>CONGRATULATIONS.EXE</span>
+        <button onclick="closeModal('popup-ad-modal')" class="win95-btn text-xs px-1.5">✕</button>
+      </div>
+      <div class="bg-gradient-to-br from-[#ffff00] via-[#ff00ff] to-[#00ffff] p-5 text-center space-y-3 text-black">
+        <div class="inline-block bg-[#ff0000] text-[#ffff00] font-impact text-xs px-2 py-0.5 blink">
+          LIMITED TIME OFFER
+        </div>
+        <h3 class="font-impact text-2xl sm:text-3xl leading-tight">
+          FREE (INTERN-PRICED) ATTENTION MAGNET!
+        </h3>
+        <p class="font-comic text-xs sm:text-sm font-bold">
+          Clicking this wasn't an accident. Imagine what happens when I write your actual hooks.
+        </p>
+        <div class="flex justify-center gap-2 pt-2">
+          <button onclick="closeModal('popup-ad-modal'); openResumeModal();" class="win95-btn px-4 py-2 text-xs">
+            View Safe Resume
+          </button>
+          <button onclick="closeModal('popup-ad-modal')" class="win95-btn px-4 py-2 text-xs">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEC BRIEF MODAL -->
+  <div id="spec-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-3 no-print">
+    <div class="box-win95 w-full max-w-2xl max-h-[90vh] flex flex-col">
+      <div class="win95-titlebar">
+        <span id="spec-modal-title">📦 SPEC_BRIEF.TXT</span>
+        <button onclick="closeModal('spec-modal')" class="win95-btn text-xs px-1.5">✕</button>
+      </div>
+      <div id="spec-modal-body" class="p-5 sm:p-6 bg-white text-black overflow-y-auto space-y-4 text-xs sm:text-sm font-sans leading-relaxed">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL CONTENT DETAIL / PREVIEW MODAL -->
+  <div id="content-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-3 no-print">
+    <div class="box-win95 w-full max-w-2xl max-h-[90vh] flex flex-col">
+      <div class="win95-titlebar">
+        <span id="content-modal-title">🎬 CONTENT_PREVIEW.EXE</span>
+        <button onclick="closeModal('content-modal')" class="win95-btn text-xs px-1.5">✕</button>
+      </div>
+      <div id="content-modal-body" class="p-5 sm:p-6 bg-white text-black overflow-y-auto space-y-4 text-xs sm:text-sm font-sans leading-relaxed">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE RESUME.TXT (SAFE MODE) MODAL -->
+  <div id="resume-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-3">
+    <div id="resume-modal-box" class="box-win95 w-full max-w-4xl h-[90vh] flex flex-col">
+      <div class="win95-titlebar no-print">
+        <span>📄 ELIAS MARCINK NEW RESUME.PDF</span>
+        <button onclick="closeModal('resume-modal')" class="win95-btn text-xs px-1.5">✕</button>
+      </div>
+      <div class="p-2.5 bg-[#c0c0c0] border-b border-gray-500 flex flex-wrap items-center gap-2 no-print pro-bg-soft">
+        <a href="Elias Marcink New Resume.pdf" target="_blank" rel="noopener noreferrer" class="win95-btn px-3 py-1.5 text-xs inline-block">
+          ↗ Open PDF in New Tab
+        </a>
+        <a href="Elias Marcink New Resume.pdf" download class="win95-btn px-3 py-1.5 text-xs inline-block">
+          💾 Download PDF
+        </a>
+        <button onclick="copyEmail()" class="win95-btn px-3 py-1.5 text-xs">📋 Copy Email</button>
+        <button onclick="closeModal('resume-modal')" class="win95-btn px-3 py-1.5 text-xs ml-auto">Close</button>
+      </div>
+      <div id="resume-printable" class="flex-1 bg-gray-200 overflow-hidden">
+        <iframe
+          src="Elias Marcink New Resume.pdf"
+          title="Elias Marcink New Resume.pdf"
+          class="w-full h-full border-0"
+        >
+          <div class="p-6 text-center text-sm text-black bg-white h-full flex flex-col items-center justify-center gap-3">
+            <p>Your browser can't display this PDF inline.</p>
+            <a href="Elias Marcink New Resume.pdf" target="_blank" rel="noopener noreferrer" class="win95-btn px-4 py-2 text-xs">
+              Open Elias Marcink New Resume.pdf
+            </a>
+          </div>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-4 right-4 z-[70] hidden box-win95 px-3.5 py-2 text-xs max-w-xs no-print"></div>
+
+  <script>
+    // =========================================================================
+    // EASY-TO-EDIT PROFILE CONFIG (swap placeholders here)
+    // =========================================================================
+    const PROFILE = {
+      name: "[YOUR NAME]",
+      city: "[YOUR CITY]",
+      email: "your.email@example.com",
+      university: "[YOUR UNIVERSITY / PROGRAM]"
+    };
+
+    // Pre-populated Guestbook entries
+    const DEFAULT_GUESTBOOK = [
+      {
+        name: "Maya (Growth Lead)",
+        message: "Okay fine, clicking this really wasn't an accident. Smart hook.",
+        timestamp: "12/28/2026"
+      },
+      {
+        name: "Dave from Accounting",
+        message: "I hit PANIC immediately and was pleasantly surprised. 10/10 UX empathy.",
+        timestamp: "12/27/2026"
+      }
+    ];
+
+    // Spec campaign concepts for SPEC_IDEAS.ZIP
+    const SPEC_IDEAS = [
+      {
+        id: "viral-challenge",
+        file: "VIRAL_CHALLENGE.EXE",
+        tag: "LAUNCH STUNT",
+        title: "Local Coffee Shop / DTC Brand Launch",
+        hook: "A 48-hour 'Secret Menu Password' stunt where the first 100 people who say an absurdly specific phrase get a free drink—filmed live for TikTok and Reels.",
+        channel: "TikTok, Instagram Reels & In-Store Signage",
+        audience: "Gen Z & Millennial commuters, local creators, caffeine addicts",
+        outcome: "Target: 3x organic local mentions & 250+ UGC stories in launch weekend on a <$300 budget.",
+        execution: "Seed the password with 5 micro-creators 24 hours prior. Put a single handwritten poster in the window with zero logo—just the phrase and a countdown. Capture reaction clips at the register and repost within 2 hours to snowball FOMO."
+      },
+      {
+        id: "email-rescue",
+        file: "EMAIL_RESCUE.BAT",
+        tag: "LIFECYCLE COPY",
+        title: "Re-Engagement Sequence Rewrite",
+        hook: "Replace 'We miss you! Here's 10% off' with sharp, curiosity-driven subject lines like 'Did we break up?' and 'I kept this out of the trash for you.'",
+        channel: "Email (3-Part Automated Sunset / Win-Back Flow)",
+        audience: "90-day inactive subscribers who opened <1 email recently",
+        outcome: "Target: Lift open rate from 14% to 28%+ and recover 4–6% of dormant buyers before list pruning.",
+        execution: "Email 1 tests a pattern-interrupt plain-text note from a human name. Email 2 offers a frictionless 1-click preference poll ('Still want these?'). Email 3 delivers a crisp breakup note with a final incentive."
+      },
+      {
+        id: "meme-funnel",
+        file: "MEME_FUNNEL.ZIP",
+        tag: "ORGANIC SOCIAL",
+        title: "Short-Form Meme Distribution Playbook",
+        hook: "Stop posting corporate feature graphics. Turn the product's single most annoying customer pain point into a recurring 7-second POV meme series.",
+        channel: "TikTok, YouTube Shorts, X & Landing Page Bridge",
+        audience: "Niche online communities tired of polished, skippable ads",
+        outcome: "Target: 2x watch-through rate and 3.5%+ profile-to-landing-page CTR within 30 days.",
+        execution: "Build 3 repeatable templates (Expectation vs. Reality, Overheard in Slack, Unhinged Comment Replies). End every video with a pinned comment that links to a fast, mobile-first landing page echoing the exact joke."
+      },
+      {
+        id: "billboard-hack",
+        file: "BILLBOARD_HACK.DOC",
+        tag: "GUERRILLA / OOH",
+        title: "Hyper-Local QR Landing Page Campaign",
+        hook: "Post minimalist black-and-white flyers/stickers in high-dwell spots with one line: 'Definitely don't scan this if you're happy with [Competitor Pain Point].'",
+        channel: "Out-of-Home (OOH), QR Micro-Site & Retargeting Pixel",
+        audience: "Daily commuters, students, and coffee-shop regulars within 2 miles",
+        outcome: "Target: 400+ unique QR scans per cluster and 18% micro-site email/SMS capture rate.",
+        execution: "Send scanners to a lightweight mobile page with a 1-question quiz and an instant perk. Tag every QR placement with unique UTM parameters to double down on the top-performing blocks."
+      }
+    ];
+
+    function renderSpecIdeas() {
+      const grid = document.getElementById("spec-grid");
+      if (!grid) return;
+      grid.innerHTML = SPEC_IDEAS.map(item => `
+        <button
+          onclick="openSpecModal('${item.id}')"
+          class="text-left box-win95 p-4 flex flex-col justify-between gap-3 hover:brightness-105 transition cursor-pointer"
+        >
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+              <span class="font-courier bg-[#000080] text-[#ffff00] px-2 py-0.5 pro-bg-soft pro-dark">${escapeHtml(item.file)}</span>
+              <span class="text-gray-700 pro-muted">${escapeHtml(item.tag)}</span>
+            </div>
+            <h3 class="font-impact text-lg sm:text-xl text-black pro-dark leading-tight">${escapeHtml(item.title)}</h3>
+            <p class="text-xs text-gray-800 pro-muted leading-relaxed">${escapeHtml(item.hook)}</p>
+          </div>
+          <div class="pt-2 border-t border-gray-400 flex items-center justify-between text-[11px] font-bold text-[#000080] pro-dark">
+            <span>${escapeHtml(item.channel)}</span>
+            <span>Open Brief &rarr;</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function openSpecModal(id) {
+      const item = SPEC_IDEAS.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("spec-modal-title").textContent = `📦 ${item.file} — ${item.tag}`;
+      document.getElementById("spec-modal-body").innerHTML = `
+        <div class="border-b-2 border-black pb-2">
+          <h3 class="text-xl font-bold">${escapeHtml(item.title)}</h3>
+          <p class="text-xs text-gray-600 mt-0.5">${escapeHtml(item.channel)}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-gray-100 border border-gray-300 p-3">
+            <strong class="block uppercase tracking-wider text-gray-600 mb-1">Target Audience</strong>
+            <p>${escapeHtml(item.audience)}</p>
+          </div>
+          <div class="bg-gray-100 border border-gray-300 p-3">
+            <strong class="block uppercase tracking-wider text-gray-600 mb-1">Expected Outcome</strong>
+            <p>${escapeHtml(item.outcome)}</p>
+          </div>
+        </div>
+        <div>
+          <strong class="block uppercase text-xs tracking-wider text-gray-600 mb-1">The Hook</strong>
+          <p>${escapeHtml(item.hook)}</p>
+        </div>
+        <div>
+          <strong class="block uppercase text-xs tracking-wider text-gray-600 mb-1">Execution Plan</strong>
+          <p>${escapeHtml(item.execution)}</p>
+        </div>
+      `;
+      openModal("spec-modal");
+    }
+
+    // =========================================================================
+    // DIGITAL CONTENT CREATION DATA & FILTERING (#content)
+    // =========================================================================
+    const CONTENT_ITEMS = [
+      {
+        id: "retro-soda-taste-test",
+        file: "DewSA 2024: I Am Patriotic For Dew (DewView)",
+        category: "TASTE TEST",
+        platform: "YouTube • @elliemarstv",
+        format: "YouTube Video • 331 Views",
+        caption: "Reviewing the Mtn Dew flavors: Freedom Fusion, Liberty Chill, and Star-Spangled Splash.",
+        hookNote: "Pairs seasonal limited-edition hype with honest, comedic reactions to keep viewers watching through all three flavor verdicts.",
+        linkSlot: "https://youtu.be/_MO-Gqjltgo?si=NL8MOKfsebpvLe0V",
+        accent: "#ff00ff",
+        mediaTag: "VIDEO",
+        replaceComment: `<!-- <img src="thumb-dewsa.jpg" alt="DewSA 2024: I Am Patriotic For Dew (DewView)" class="w-full h-full object-cover" /> -->`
+      },
+      {
+        id: "late-night-pizza-crawl",
+        file: "Eating Cheap At Burger King",
+        category: "FOOD REVIEW",
+        platform: "YouTube • @elliemarstv",
+        format: "YouTube Video • 257 Views",
+        caption: "Eating what might possibly be the cheapest meal ever ordered at Burger King.",
+        hookNote: "Budget-challenge framing creates immediate curiosity and broad relatability—everyone wants to see what you actually get for the lowest possible price.",
+        linkSlot: "https://youtu.be/90IMpaAegC8?si=FUsPWeZHl_HTHQaR",
+        accent: "#ffff00",
+        mediaTag: "VIDEO",
+        replaceComment: `<!-- <img src="thumb-bk.jpg" alt="Eating Cheap At Burger King" class="w-full h-full object-cover" /> -->`
+      },
+      {
+        id: "five-years-collecting",
+        file: "5_YRS_COLLECTING.MP4",
+        category: "COLLECTION",
+        platform: "YouTube • @elliemarstv",
+        format: "Feature Video (33:38) • 238 Views",
+        caption: "I've been collecting for five years — a personal showcase of half a decade of gaming history.",
+        hookNote: "Milestone storytelling that builds audience affinity and community trust by pairing subject-matter expertise with authentic personal perspective.",
+        linkSlot: "https://www.youtube.com/@elliemarstv",
+        accent: "#00ff00",
+        mediaTag: "VIDEO",
+        replaceComment: `<!-- <img src="thumb-collecting.jpg" alt="I've been collecting for five years" class="w-full h-full object-cover" /> -->`
+      },
+      {
+        id: "staticsquidd-rebrand",
+        file: "CHANNEL_REBRAND.EXE",
+        category: "CHANNEL UPDATE",
+        platform: "YouTube • @elliemarstv",
+        format: "Rebrand Announcement (9:07) • 162 Views",
+        caption: "StaticSquidd is DEAD. (Channel Update) — announcing the transition to the Ellie Mars brand.",
+        hookNote: "Uses a bold, high-contrast title as a pattern interrupt to communicate a brand pivot clearly without losing the core audience.",
+        linkSlot: "https://www.youtube.com/@elliemarstv",
+        accent: "#ff00ff",
+        mediaTag: "COPY",
+        replaceComment: `<!-- <img src="thumb-update.jpg" alt="StaticSquidd is DEAD Channel Update" class="w-full h-full object-cover" /> -->`
+      }
+    ];
+
+    let activeContentFilter = "ALL";
+
+    function buildContentSvg(item) {
+      const iconMap = {
+        VIDEO: `<polygon points="88,52 128,75 88,98" fill="${item.accent}" />`,
+        GRAPHIC: `<rect x="66" y="46" width="68" height="58" rx="4" fill="none" stroke="${item.accent}" stroke-width="4" /><circle cx="86" cy="66" r="7" fill="${item.accent}" /><polyline points="68,96 92,74 110,88 122,78 134,96" fill="none" stroke="${item.accent}" stroke-width="3.5" />`,
+        PHOTO: `<rect x="64" y="54" width="72" height="46" rx="5" fill="none" stroke="${item.accent}" stroke-width="4" /><circle cx="100" cy="77" r="13" fill="none" stroke="${item.accent}" stroke-width="4" /><rect x="86" y="45" width="28" height="9" rx="2" fill="${item.accent}" />`,
+        COPY: `<line x1="66" y1="54" x2="134" y2="54" stroke="${item.accent}" stroke-width="4" /><line x1="66" y1="68" x2="122" y2="68" stroke="${item.accent}" stroke-width="3.5" /><line x1="66" y1="82" x2="134" y2="82" stroke="${item.accent}" stroke-width="3.5" /><line x1="66" y1="96" x2="108" y2="96" stroke="${item.accent}" stroke-width="3.5" />`
+      };
+      return `
+        <svg viewBox="0 0 200 135" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.file)} placeholder">
+          <rect width="200" height="135" fill="#121226" />
+          <g opacity="0.16" stroke="#00ffff" stroke-width="1">
+            <line x1="0" y1="34" x2="200" y2="34" />
+            <line x1="0" y1="68" x2="200" y2="68" />
+            <line x1="0" y1="102" x2="200" y2="102" />
+            <line x1="50" y1="0" x2="50" y2="135" />
+            <line x1="100" y1="0" x2="100" y2="135" />
+            <line x1="150" y1="0" x2="150" y2="135" />
+          </g>
+          ${iconMap[item.mediaTag] || iconMap.GRAPHIC}
+          <rect x="46" y="108" width="108" height="18" rx="3" fill="#000000" fill-opacity="0.72" />
+          <text x="100" y="121" text-anchor="middle" fill="${item.accent}" font-family="Courier New, monospace" font-size="9.5" font-weight="bold">REPLACE SRC</text>
+        </svg>
+      `;
+    }
+
+    function renderContentGrid(filter = "ALL") {
+      activeContentFilter = filter;
+      const grid = document.getElementById("content-grid");
+      const countEl = document.getElementById("content-count");
+      if (!grid) return;
+
+      const filtered = filter === "ALL"
+        ? CONTENT_ITEMS
+        : CONTENT_ITEMS.filter(item => item.category === filter);
+
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} of ${CONTENT_ITEMS.length} files`;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <button
+          onclick="openContentModal('${item.id}')"
+          class="text-left box-win95 p-2 flex flex-col justify-between gap-2.5 hover:brightness-105 transition cursor-pointer"
+        >
+          <div>
+            <div class="win95-titlebar text-[11px] px-2 py-1 mb-1.5">
+              <span class="truncate">${escapeHtml(item.file)}</span>
+              <span>□ ×</span>
+            </div>
+            <div class="content-media-box aspect-[4/3] w-full bg-[#121226] border border-[#00ffff] overflow-hidden">
+              ${item.replaceComment}
+              ${buildContentSvg(item)}
+            </div>
+          </div>
+          <div class="px-1.5 pb-1.5 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
+                <span class="bg-[#000080] text-[#ffff00] px-1.5 py-0.5 font-courier pro-bg-soft pro-dark">${escapeHtml(item.category)}</span>
+                <span class="text-gray-600 pro-muted">${escapeHtml(item.mediaTag)}</span>
+              </div>
+              <h3 class="font-impact text-base sm:text-lg text-black pro-dark leading-tight">${escapeHtml(item.file)}</h3>
+              <p class="text-xs text-gray-800 pro-muted leading-snug">${escapeHtml(item.caption)}</p>
+            </div>
+            <div class="pt-1.5 border-t border-gray-400 flex items-center justify-between text-[11px] font-bold text-[#000080] pro-dark">
+              <span class="truncate">${escapeHtml(item.platform)}</span>
+              <span class="shrink-0 ml-2">Preview &rarr;</span>
+            </div>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function filterContent(category) {
+      document.querySelectorAll("#content-filters .filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === category);
+      });
+      renderContentGrid(category);
+    }
+
+    function openContentModal(id) {
+      const item = CONTENT_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("content-modal-title").textContent = `🎬 ${item.file} — ${item.category}`;
+      document.getElementById("content-modal-body").innerHTML = `
+        <div class="content-media-box aspect-video w-full bg-[#121226] border border-gray-400 overflow-hidden">
+          ${item.replaceComment}
+          ${buildContentSvg(item)}
+        </div>
+        <div class="border-b-2 border-black pb-2">
+          <h3 class="text-xl font-bold">${escapeHtml(item.file)}</h3>
+          <p class="text-xs text-gray-600 mt-0.5">${escapeHtml(item.caption)}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-gray-100 border border-gray-300 p-3">
+            <strong class="block uppercase tracking-wider text-gray-600 mb-1">Format</strong>
+            <p>${escapeHtml(item.format)}</p>
+          </div>
+          <div class="bg-gray-100 border border-gray-300 p-3">
+            <strong class="block uppercase tracking-wider text-gray-600 mb-1">Platform</strong>
+            <p>${escapeHtml(item.platform)}</p>
+          </div>
+        </div>
+        <div>
+          <strong class="block uppercase text-xs tracking-wider text-gray-600 mb-1">Hook / Concept Note</strong>
+          <p>${escapeHtml(item.hookNote)}</p>
+        </div>
+        <div class="bg-gray-100 border border-dashed border-gray-500 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <strong class="uppercase tracking-wider text-gray-700">Live Channel:</strong>
+          <a href="${escapeHtml(item.linkSlot)}" target="_blank" rel="noopener noreferrer" class="font-mono underline text-[#000080] hover:text-black">${escapeHtml(item.linkSlot)} &rarr;</a>
+        </div>
+      `;
+      openModal("content-modal");
+    }
+
+    // =========================================================================
+    // CLIENT-SIDE HASH ROUTER (#home / #content)
+    // =========================================================================
+    function handleRoute() {
+      const hash = window.location.hash || "#home";
+      const pageHome = document.getElementById("page-home");
+      const pageContent = document.getElementById("page-content");
+      const navHome = document.getElementById("nav-home");
+      const navContent = document.getElementById("nav-content");
+      const navStatus = document.getElementById("nav-status");
+
+      if (hash === "#content") {
+        if (pageHome) pageHome.classList.add("hidden");
+        if (pageContent) pageContent.classList.remove("hidden");
+        if (navHome) navHome.classList.remove("active");
+        if (navContent) navContent.classList.add("active");
+        if (navStatus) navStatus.textContent = "DIR: /CONTENT.HTML";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        if (pageContent) pageContent.classList.add("hidden");
+        if (pageHome) pageHome.classList.remove("hidden");
+        if (navContent) navContent.classList.remove("active");
+        if (navHome) navHome.classList.add("active");
+        if (navStatus) navStatus.textContent = "DIR: /INDEX.HTML";
+
+        if (hash === "#spec-ideas") {
+          setTimeout(() => {
+            const target = document.getElementById("spec-ideas");
+            if (target) target.scrollIntoView({ behavior: "smooth" });
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", handleRoute);
+
+    // Escape key closes open modals
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["spec-modal", "content-modal", "popup-ad-modal", "resume-modal", "script-modal"].forEach(closeModal);
+      }
+    });
+
+    // Hydrate profile tokens
+    function applyProfile() {
+      document.querySelectorAll(".cfg-name").forEach(el => el.textContent = PROFILE.name);
+      document.querySelectorAll(".cfg-city").forEach(el => el.textContent = PROFILE.city);
+      document.querySelectorAll(".cfg-email").forEach(el => el.textContent = PROFILE.email);
+      document.querySelectorAll(".cfg-university").forEach(el => el.textContent = PROFILE.university);
+    }
+
+    // PANIC: MAKE IT PROFESSIONAL toggle
+    function toggleProMode() {
+      const isPro = document.body.classList.toggle("pro-mode");
+      const btn = document.getElementById("panic-btn");
+      btn.textContent = isPro ? "BACK TO 1999 MODE" : "PANIC: MAKE IT PROFESSIONAL";
+    }
+
+    // Modal helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+    function openResumeModal() { openModal("resume-modal"); }
+    function openScriptModal() { openModal("script-modal"); }
+    function openPopupAd() { openModal("popup-ad-modal"); }
+    function dismissSystemAlert() {
+      const el = document.getElementById("system-alert");
+      if (el) el.style.display = "none";
+    }
+
+    // One-click copy email (iFrame-safe)
+    function copyEmail() {
+      const email = PROFILE.email;
+      const temp = document.createElement("textarea");
+      temp.value = email;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast(`Copied <strong>${email}</strong> to clipboard!`);
+      } catch (_) {
+        showToast(`Email: <strong>${email}</strong>`);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Toast notification
+    function showToast(htmlMsg) {
+      const t = document.getElementById("toast");
+      t.innerHTML = htmlMsg;
+      t.classList.remove("hidden");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    // Hit counter (localStorage)
+    function initHitCounter() {
+      const key = "shady_90s_hit_counter_v2";
+      let count = parseInt(localStorage.getItem(key) || "1336", 10) + 1;
+      localStorage.setItem(key, String(count));
+      document.getElementById("hit-counter").textContent = String(count).padStart(6, "0");
+    }
+
+    // Guestbook (localStorage)
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function loadGuestbook() {
+      const tbody = document.getElementById("guestbook-tbody");
+      if (!tbody) return;
+      const key = "shady_90s_guestbook_v2";
+      const entries = JSON.parse(localStorage.getItem(key) || "null") || DEFAULT_GUESTBOOK;
+      tbody.innerHTML = entries.map(e => `
+        <tr>
+          <td class="font-bold">${escapeHtml(e.name)}</td>
+          <td>${escapeHtml(e.message)}</td>
+          <td class="whitespace-nowrap">${escapeHtml(e.timestamp)}</td>
+        </tr>
+      `).join("");
+    }
+
+    const guestbookForm = document.getElementById("guestbook-form");
+    if (guestbookForm) {
+      guestbookForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("gb-name").value.trim();
+        const message = document.getElementById("gb-message").value.trim();
+        if (!name || !message) {
+          showToast("Please enter both your Name and a Message.");
+          return;
+        }
+        const key = "shady_90s_guestbook_v2";
+        const entries = JSON.parse(localStorage.getItem(key) || "null") || [...DEFAULT_GUESTBOOK];
+        entries.unshift({
+          name,
+          message,
+          timestamp: new Date().toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" })
+        });
+        localStorage.setItem(key, JSON.stringify(entries));
+        e.target.reset();
+        loadGuestbook();
+        showToast("Guestbook entry posted!");
+      });
+    }
+
+    // Boot
+    window.addEventListener("DOMContentLoaded", () => {
+      applyProfile();
+      renderSpecIdeas();
+      renderContentGrid("ALL");
+      initHitCounter();
+      loadGuestbook();
+      handleRoute();
+    });
+  </script>
+</body>
+</html>
